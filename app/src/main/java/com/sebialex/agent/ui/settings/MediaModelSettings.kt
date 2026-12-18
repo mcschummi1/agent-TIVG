@@ -1,6 +1,5 @@
 package com.sebialex.agent.ui.settings
 
-import com.sebialex.agent.ui.components.keepScrollInside
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -195,7 +194,7 @@ internal fun ImageModelGroup(
                 else -> custom[tab]
             }
             when {
-                tab == MediaModels.PROVIDER_DEVICE -> LazyColumn(Modifier.fillMaxWidth().heightIn(max = 360.dp).keepScrollInside()) {
+                tab == MediaModels.PROVIDER_DEVICE -> LazyColumn(Modifier.fillMaxWidth().heightIn(max = 360.dp)) {
                     items(deviceItems, key = { it.ref.provider + "|" + it.ref.model }) { o ->
                         val st = imageStatuses[o.ref.model] ?: ModelStatus.Missing
                         PickRow(
@@ -218,7 +217,7 @@ internal fun ImageModelGroup(
                 }
                 items == null -> Text("Loading image models\u2026", style = MaterialTheme.typography.labelSmall, color = Palette.TextTertiary)
                 items.isEmpty() -> Text(if (markable[tab].isNullOrEmpty()) "No image models listed." else "No image models listed. Mark one by hand below.", style = MaterialTheme.typography.labelSmall, color = Palette.TextTertiary)
-                else -> LazyColumn(Modifier.fillMaxWidth().heightIn(max = 360.dp).keepScrollInside()) {
+                else -> LazyColumn(Modifier.fillMaxWidth().heightIn(max = 360.dp)) {
                     items(items, key = { it.ref.provider + "|" + it.ref.model }) { o ->
                         PickRow(
                             title = o.name,
@@ -390,7 +389,7 @@ internal fun VideoModelGroup(
                 }
                 items == null -> Text("Loading video models\u2026", style = MaterialTheme.typography.labelSmall, color = Palette.TextTertiary)
                 items.isEmpty() -> Text("No video models listed for this provider.", style = MaterialTheme.typography.labelSmall, color = Palette.TextTertiary)
-                else -> LazyColumn(Modifier.fillMaxWidth().heightIn(max = 360.dp).keepScrollInside()) {
+                else -> LazyColumn(Modifier.fillMaxWidth().heightIn(max = 360.dp)) {
                     items(items, key = { it.ref.provider + "|" + it.ref.model }) { o ->
                         PickRow(
                             title = o.name,
